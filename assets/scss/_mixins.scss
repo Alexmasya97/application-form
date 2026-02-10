@@ -1,0 +1,221 @@
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin grid-columns($columns) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+}
+
+@mixin grid-table($columns: 4) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+}
+
+// Components
+@mixin sidebar-transition {
+  transition: width $transition-base;
+  overflow: hidden;
+  z-index: $z-index-sidebar;
+}
+
+@mixin status-badge($color, $bg-color) {
+  color: $color;
+  background-color: $bg-color;
+  border-radius: $border-radius-tiny;
+  font-size: $font-size-xs;
+  line-height: $line-height-sm;
+  padding: 4px 8px;
+  display: inline-block;
+  text-align: center;
+  font-weight: 500;
+}
+
+@mixin table-row {
+  height: $table-row-height;
+  @include flex-center;
+  @include grid-columns(5);
+  border-bottom: 1px solid $light-gray;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+@mixin table-cell {
+  padding: 0 $spacing-xxl;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+// UI Elements
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  white-space: nowrap;
+  clip-path: inset(100%);
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+}
+
+@mixin icon-bg($url) {
+  background: url($url);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: block;
+  flex-shrink: 0;
+}
+
+@mixin text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@mixin reset-button {
+  appearance: none;
+  border: none;
+  background-color: transparent;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+@mixin reset-input {
+  appearance: none;
+  border: none;
+  background-color: transparent;
+  font: inherit;
+  color: inherit;
+  outline: none;
+}
+
+@mixin input-styles {
+  border: 1px solid $border-gray;
+  background-color: $white;
+  border-radius: $border-radius-small;
+  height: 36px;
+  padding: 0 $spacing-xl;
+  color: $dark-gray;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color $transition-base;
+
+  &:focus {
+    border-color: $orange;
+    outline: none;
+  }
+
+  &::placeholder {
+    color: $medium-gray;
+  }
+}
+
+@mixin select-styles {
+  @include input-styles;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-repeat: no-repeat;
+  background-position: right $spacing-xl center;
+  background-size: 11px 6px;
+  cursor: pointer;
+  padding-right: 40px;
+}
+
+@mixin button-primary {
+  @include reset-button;
+  background-color: $orange;
+  color: $white;
+  border-radius: $border-radius-small;
+  padding: $spacing-sm $spacing-xl;
+  font-weight: 500;
+  transition: background-color $transition-base;
+
+  &:hover {
+    background-color: darken($orange, 10%);
+  }
+}
+
+@mixin button-secondary {
+  @include reset-button;
+  background-color: $white;
+  color: $dark-gray;
+  border: 1px solid $border-gray;
+  border-radius: $border-radius-small;
+  padding: $spacing-sm $spacing-xl;
+  font-weight: 500;
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: $orange;
+    color: $orange;
+  }
+}
+
+// Typography
+@mixin text-xs {
+  font-size: $font-size-xs;
+  line-height: $line-height-xs;
+}
+
+@mixin text-sm {
+  font-size: $font-size-sm;
+  line-height: $line-height-sm;
+}
+
+@mixin text-base {
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+}
+
+@mixin text-lg {
+  font-size: $font-size-lg;
+  line-height: $line-height-lg;
+}
+
+@mixin text-xl {
+  font-size: $font-size-xl;
+  line-height: $line-height-base;
+}
+
+@mixin text-2xl {
+  font-size: $font-size-2xl;
+  line-height: $line-height-sm;
+  font-weight: bold;
+}
+
+// Responsive
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (max-width: 640px) { @content; }
+  } @else if $breakpoint == 'md' {
+    @media (max-width: 768px) { @content; }
+  } @else if $breakpoint == 'lg' {
+    @media (max-width: 1024px) { @content; }
+  } @else if $breakpoint == 'xl' {
+    @media (max-width: 1280px) { @content; }
+  } @else if $breakpoint == '2xl' {
+    @media (max-width: 1536px) { @content; }
+  }
+}
